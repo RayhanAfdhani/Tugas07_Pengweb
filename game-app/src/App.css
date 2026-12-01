@@ -1,1 +1,250 @@
-/* App.css tidak digunakan karena styling menggunakan CSS Modules (PersonalWeb.module.css) */
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #070d19;
+  color: #f1f5f9;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.app-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+/* Header / Hero Portal */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, rgba(15, 29, 54, 0.96), rgba(10, 19, 36, 0.96));
+  border: 1px solid #1e3354;
+  border-radius: 16px;
+}
+
+.brand-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 999px;
+}
+
+.app-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.app-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+/* Summary / Counter */
+.summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  background-color: #0d172a;
+  border: 1px solid #1c2e4a;
+  border-radius: 12px;
+}
+
+.summary-title {
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.summary-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-pill {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  background-color: #13223c;
+  border: 1px solid #243c63;
+  color: #cbd5e1;
+}
+
+.stat-pill strong {
+  color: #38bdf8;
+}
+
+/* Form Tambah Game */
+.game-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 28px;
+  background-color: #0d172a;
+  border: 1px solid #1c2e4a;
+  border-radius: 14px;
+}
+
+.game-form input,
+.game-form select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #253b5e;
+  background-color: #080f1d;
+  color: #f8fafc;
+  font-size: 0.92rem;
+}
+
+.game-form input::placeholder {
+  color: #64748b;
+}
+
+.game-form input:focus,
+.game-form select:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+.game-form button {
+  grid-column: 1 / -1;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #0284c7, #2563eb);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.game-form button:hover {
+  opacity: 0.93;
+}
+
+.game-form button:active {
+  transform: scale(0.99);
+}
+
+/* Grid Daftar Game */
+.game-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  background-color: #0d172a;
+  border: 1px solid #1e3354;
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.game-card:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.game-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.game-genre {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #38bdf8;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background-color: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #93c5fd;
+  white-space: nowrap;
+}
+
+.game-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #f8fafc;
+}
+
+.game-platform {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #94a3b8;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 28px 20px;
+  text-align: center;
+  color: #94a3b8;
+  background-color: #0d172a;
+  border: 1px dashed #253b5e;
+  border-radius: 14px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  .game-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding: 18px;
+  }
+
+  .app-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .game-form {
+    grid-template-columns: 1fr;
+  }
+
+  .game-list {
+    grid-template-columns: 1fr;
+  }
+}
