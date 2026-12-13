@@ -1172,3 +1172,26 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Panel AI ===== */
+.aiPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  border: 1px dashed rgba(56, 189, 248, 0.45);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+  color: #e2e8f0;
+}
+
+.aiPanel .formGrid,
+.aiPanel .formError,
+.aiNote {
+  margin: 0;
+}
+
+.aiNote {
+  font-size: 0.82rem;
+  color: #94a3b8;
+}

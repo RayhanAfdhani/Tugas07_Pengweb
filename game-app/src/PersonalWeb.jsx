@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styles from './PersonalWeb.module.css';
+import AiDraftPanel from './components/AiDraftPanel';
 
 const EMPTY_FORM = {
   title: '',
@@ -28,6 +29,7 @@ export default function PersonalWeb() {
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [notice, setNotice] = useState('');
+  const [token, setToken] = useState('');
 
   const API_URL = `${import.meta.env.VITE_API_URL ?? 'http://localhost:3000'}/games`;
 
@@ -85,6 +87,17 @@ export default function PersonalWeb() {
 
   const handleFormChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const applyDraft = (draft) => {
+    setForm((prev) => ({
+      ...prev,
+      ...draft,
+      rating: String(draft.rating),
+      releaseYear: String(draft.releaseYear),
+      price: String(draft.price),
+      platforms: draft.platforms.join(', '),
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -399,6 +412,10 @@ export default function PersonalWeb() {
               <h2 className={styles.formTitle}>
                 {editingId ? 'Ubah Data Game' : 'Tambah Game Baru'}
               </h2>
+
+              {!editingId && (
+                <AiDraftPanel token={token} onToken={setToken} onDraft={applyDraft} />
+              )}
 
               <div className={styles.formGrid}>
                 <label className={styles.formField}>

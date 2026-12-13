@@ -86,3 +86,10 @@ Semua screenshot ada di folder [docs/screenshots](docs/screenshots).
 | Desktop | Mobile |
 |---|---|
 | ![](docs/screenshots/13-desktop.png) | ![](docs/screenshots/14-mobile.png) |
+
+## Pekan 13 – Fitur AI
+
+Draf data game dari teks bebas lewat `POST /ai/game-draft` (dilindungi JWT). Isi `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, dan `AI_API_KEY` di `.env` backend (lihat `.env.example`).
+
+- [Rancangan](docs/pekan13/RANCANGAN.md)
+- [Laporan](docs/pekan13/LAPORAN.md)
